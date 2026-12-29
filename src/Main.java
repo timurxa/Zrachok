@@ -17,8 +17,9 @@ public class Main {
                 256, 256,
                 5.6e-3, 5.6e-3,
                 0.8,
-                "triangle_256.png",
-                "triangle_256_propagated.png"
+                "images/zoneplate.png",
+                "images/zoneplate_propagated.png",
+                "illuminant_d65"
         );
         long finish = System.nanoTime();
         System.out.println("Fully took " + ((double) (finish - start) / 1_000_000.0) + " ms");
@@ -29,7 +30,8 @@ public class Main {
             double physicalExtentX, double physicalExtentY,
             double distance,
             String amplitudeMaskPath,
-            String saveFilePath
+            String saveFilePath,
+            String wavelengthPath
     ) throws IOException {
         System.out.println("polychromatic test started!");
         final double[] amplitudeMask = new double[extentX * extentY];
@@ -61,7 +63,7 @@ public class Main {
         long start = System.nanoTime();
         final ArrayList<MonochromaticData> lightData = new ArrayList<>();
 
-        final PolychromaticLight whiteLight = PolychromaticLight.parsePolychromaticData(new File("illuminant_d65.txt"));
+        final PolychromaticLight whiteLight = PolychromaticLight.parsePolychromaticData(new File(wavelengthPath));
         System.out.println("  " + whiteLight.lightData.size() + " wavelengths");
         int count = 0;
         for (PolychromaticLight.WavelengthWithIntensity wavelengthWithIntensity : whiteLight.lightData) {
@@ -103,7 +105,7 @@ public class Main {
             List<MonochromaticData> colorData,
             int extentX, int extentY
     ) throws IOException {
-        final double reflectance = 3.0;
+        final double reflectance = 5.0;
         final int numPoints = extentX * extentY;
         for (MonochromaticData data : colorData)
             if (data.intensities.length != numPoints)
